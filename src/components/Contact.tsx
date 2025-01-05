@@ -64,12 +64,12 @@ export default function Contact() {
                   harflores.cl@gmail.com
                 </a>
               </div>
-              <div className="flex items-center gap-3">
+{/*               <div className="flex items-center gap-3">
                 <Phone className="h-5 w-5 text-indigo-600" />
                 <a href="tel:+56954327187" className="text-gray-600 hover:text-indigo-600">
                   +56 9 5432 7187
                 </a>
-              </div>
+              </div> */}
               <div className="flex items-center gap-3">
                 <MapPin className="h-5 w-5 text-indigo-600" />
                 <span className="text-gray-600">Curicó, Chile</span>
