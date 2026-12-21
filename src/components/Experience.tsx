@@ -3,25 +3,25 @@ import { Building2, Users, Phone, Settings, Sun} from 'lucide-react';
 const experiences = [
   {
     title: 'Desarrollador Web y Sistemas',
-    company: 'Danich',
-    period: '2024 - Presente',
-    description: 'En Danich, una empresa líder en la integración de proyectos intralogísticos automatizados en Latinoamérica, me desempeño como Desarrollador Web y Sistemas. Mi principal responsabilidad es mejorar la presencia del sitio web en buscadores mediante la implementación de estrategias de SEO y optimización del rendimiento. Trabajo en colaboración con equipos multidisciplinarios para desarrollar soluciones innovadoras que aumenten la productividad de nuestros clientes.',
+    company: 'DANICH',
+    period: 'Octubre 2024 – Presente',
+    description: 'Diseño y desarrollo módulos de Odoo con Python, XML, OWL y PostgreSQL. Trabajo con usuarios de distintas áreas desde el levantamiento de requerimientos hasta las pruebas funcionales. Desarrollo APIs REST con Java y Spring Boot, aplicaciones Flutter y automatizaciones con n8n y webhooks. También administro accesos y licencias SaaS y participo en la adopción de Claude for Teams y GitHub Copilot.',
     icon: Settings,
-    skills: ['Auditorías de SEO', 'Optimización', 'Wordpress', 'JavaScript', 'MySQL', 'Amazon S3', 'Colaboración entre equipos']
+    skills: ['Flutter', 'Java', 'Spring Boot', 'Odoo', 'n8n', 'Python', 'Scrum', 'SaaS']
   },
   {
     title: 'Gestor de soporte informático',
     company: 'Instituto Nacional de Estadísticas',
-    period: '2024 - 2024',
-    description: 'Proporcionar soporte informático al equipo operativo de la zona que se le asigne para asegurar el correcto funcionamiento de los dispositivos móviles de captura, computadores, impresoras, etc. tanto en la preparación como durante la recolección del proyecto Censo de Población y Vivienda 2024, a través del empleo de herramientas adecuadas, de acuerdo a la demanda, políticas y procedimientos institucionales.',
+    period: '2024',
+    description: 'Di soporte a los equipos del Censo 2024 en terreno y oficinas, desde la preparación de los dispositivos de captura hasta la resolución de incidencias durante la recolección.',
     icon: Building2,
-    skills: ['Ofimática', 'Hardware', 'ITIL', 'Interviwer']
+    skills: ['Ofimática', 'Hardware', 'ITIL', 'Soporte en terreno']
   },
   {
     title: 'Analista de Diseño y Desarrollo de Sistemas',
     company: 'ODEPA',
     period: '2023 - 2024',
-    description: 'Desarrollo de sistemas y aplicaciones utilizando metodologías ágiles. Implementación de APIs Rest con Spring Boot, aplicaciones móviles con Flutter y reportes web con Angular.',
+    description: 'Migré aplicaciones móviles de Ionic a Flutter y trabajé en servicios REST con Java y Spring Boot para la consulta de precios agrícolas. También desarrollé reportes web con Angular.',
     icon: Building2,
     skills: ['Spring Boot', 'Flutter', 'Angular', 'APIs Rest', 'Metodologías Ágiles']
   },
@@ -36,9 +36,9 @@ const experiences = [
     title: 'Freelance',
     company: 'Aramsasol SPA',
     period: '2019 - presente',
-    description: 'Atención y soporte técnico para servicios móviles y hogar. Mejora de experiencia del cliente y capacitación de personal en políticas empresariales.',
+    description: 'Desarrollé soluciones web para comercio electrónico y una aplicación Flutter para estimar el consumo eléctrico por artefacto.',
     icon: Sun,
-    skills: ['Wordpress', 'Woocommerce', 'Transbank', 'MySQL', 'PHP']
+    skills: ['WordPress', 'WooCommerce', 'Transbank', 'MySQL', 'PHP', 'Flutter']
   },
   {
     title: 'Ejecutivo de Servicio al Cliente',
@@ -52,12 +52,14 @@ const experiences = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-20 bg-white">
+    <section id="experience" data-depth="125" className="scroll-mt-20 py-20 bg-white">
       <div className="container mx-auto px-6">
-        <h2 className="text-4xl font-bold text-center text-gray-900 mb-16">
-          Experiencia Profesional
-        </h2>
-        <div className="space-y-12">
+        <div className="career-title">
+          <small>03 / Trayectoria</small>
+          <h2>Experiencia profesional</h2>
+          <a href="#skills">Explorar tecnologías ↓</a>
+        </div>
+        <div className="timeline">
           {experiences.map((exp, index) => (
             <div key={index} className="relative">
               <div className="flex flex-col md:flex-row gap-8">
@@ -83,9 +85,6 @@ export default function Experience() {
                   </div>
                 </div>
               </div>
-              {index < experiences.length - 1 && (
-                <div className="absolute left-6 top-20 bottom-0 w-px bg-gray-200 -z-10" />
-              )}
             </div>
           ))}
         </div>
