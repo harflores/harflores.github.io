@@ -1,0 +1,62 @@
+[data-depth] {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+[data-depth]::before, .case-photo img {
+  position: absolute;
+  inset: -132px 0;
+  z-index: -1;
+  transform: translate3d(0, var(--drift, 0px), 0);
+  pointer-events: none;
+}
+
+section[data-depth]::before {
+  content: '';
+  background-size: cover;
+  background-position: center;
+}
+
+.intro::before {
+  background-image: linear-gradient(90deg, #041218eb, #06161db5 42%, #05151d35),
+    url('./assets/home/andes.jpg');
+}
+
+.intro h1 { text-shadow: 0 3px 22px #04131980; }
+.intro .order { background: #10262ff5; }
+.people::before {
+  background-image: linear-gradient(100deg, #03181ff2, #093334df),
+    url('./assets/home/hero.webp');
+}
+
+.case-photo { height: clamp(165px, 20vw, 244px); flex: none; }
+.case-photo img {
+  inset: -44px 0;
+  width: 100%;
+  height: calc(100% + 88px);
+  object-fit: cover;
+}
+
+#experience::before, #skills::before {
+  background-image: radial-gradient(#137d8726 1px, transparent 1.4px),
+    radial-gradient(ellipse at 0 30%, #bdeee958, transparent 45%),
+    radial-gradient(ellipse at 100% 75%, #c6d3ff52, transparent 45%);
+  background-size: 24px 24px, cover, cover;
+}
+
+#contact { background: #091b21; color: white; }
+#contact::before {
+  background-image: linear-gradient(#051d27d9, #041319da), url('./assets/home/andes.jpg');
+}
+#contact :is(h2,h3,p,span) { color: #f1fafa; }
+#contact :is(a,svg) { color: #77f6d1; }
+#contact a:hover { text-decoration: underline; }
+
+@media (max-width: 767px) {
+  section[data-depth]::before { inset: -50px 0; }
+  .intro::before { background-image: linear-gradient(#04151cdc, #04151c99), url('./assets/home/andes.jpg'); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-depth]::before, .case-photo img { transform: none; }
+}

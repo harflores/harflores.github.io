@@ -1,0 +1,34 @@
+html:has(.newen[open]) { overflow:hidden; }
+.newen {
+  width:min(480px,94vw); max-height:92dvh; margin:auto; padding:0;
+  color:#ecfbff; background:#0b2028; border:1px solid #365159;
+  border-radius:22px; box-shadow:0 24px 100px #0009; overscroll-behavior:contain;
+}
+.newen::backdrop { background:#020e16ce; backdrop-filter:blur(9px); }
+.nw-photo {
+  padding:48px 6% 16px;
+  background:linear-gradient(transparent,#0b2028),url('../assets/projects/newen2.jpg') center 40% / cover;
+}
+.nw-photo button { position:absolute; right:12px; top:12px; padding:10px; background:#071822de; border-radius:50%; }
+.nw-photo small { font-weight:600; text-shadow:0 1px 5px #000; }
+.nw-photo h2 { font-size:clamp(23px,6vw,32px); font-weight:750; }
+.newen form { padding:0 6% 6%; }
+.newen ol { display:flex; gap:5px; font-size:clamp(10px,2.9vw,12px); color:#bacbd0; }
+.newen li { flex:1; border-top:3px solid #365159; padding-top:5px; text-align:center; }
+.newen .done { color:#77f6d1; border-color:currentColor; }
+.newen [aria-current] { font-weight:700; }
+.nw-step { animation:enter .3s ease-out; }
+.nw-step h3 { margin:20px 0 6px; font-weight:700; font-size:21px; }
+.nw-step p,.nw-step label { font-size:14px; color:#cadde5; }
+.nw-step label { display:block; margin-top:14px; }
+.newen :is(input,select) { display:block; width:100%; margin-top:4px; padding:10px 12px; font-size:16px; background:#f2fafa; color:#102e33; border-radius:9px; }
+.newen dl { padding:14px; margin:16px 0; border-radius:12px; background:#132f38; font-size:14px; }
+.newen dl div { display:flex; justify-content:space-between; flex-wrap:wrap; gap:5px; }
+.newen dd { font-variant-numeric:tabular-nums; }
+.newen dl div:last-child { margin-top:9px; padding-top:9px; border-top:1px dashed #52767c; font-weight:bold; font-size:17px; color:#77f6d1; }
+.nw-step .nw-paid,.nw-actions { display:flex; gap:10px; align-items:center; color:#77f6d1; }
+.nw-note { margin:18px 0; font-size:12px; color:#b1c5ce; }
+.nw-actions button { min-height:44px; font-size:14px; }
+.nw-actions .primary { flex:1; padding:12px 8px; }
+.newen [role=alert] { color:#ffbbb0; margin-top:8px; }
+.newen :disabled { opacity:.5; cursor:not-allowed; }

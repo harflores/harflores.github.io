@@ -1,0 +1,24 @@
+.scan-phone .op-top { background:#0c2834; }
+.scan-body { padding:16px; text-align:center; }
+.scan-body h3 { font-size:17px; font-weight:700; margin-bottom:10px; }
+.scan-body button { width:100%; min-height:44px; font-weight:600; }
+.scan-body .primary { margin-top:12px; background:#10584f; color:white; }
+.scan-body button:disabled { opacity:.6; }
+.scan-body [role=status] { display:flex; align-items:center; justify-content:center; gap:6px; margin:12px 0; color:#10584f; font-weight:600; }
+.scan-view { padding:36px 18px; border-radius:20px; background:radial-gradient(ellipse at top left,#53716f,#10252c 85%); }
+.scan-card { position:relative; padding:15px; text-align:left; background:linear-gradient(125deg,#fffdf7 77%,#f1d3a6 77%); color:#112f37; border-radius:5px; box-shadow:0 9px 22px #0006; font-size:12px; }
+.scan-card::before { content:''; position:absolute; inset:-8px; border:2px solid #84f4d0; border-radius:10px; }
+.scan-card small { text-transform:uppercase; letter-spacing:.14em; font-weight:700; }
+.scan-card strong { display:block; font-size:21px; margin-top:12px; }
+.scan-card p:first-of-type { margin-bottom:14px; }
+.scan-card i { position:absolute; inset:0 -6px auto; height:3px; background:#08cc95; box-shadow:0 0 12px #00ffc8; animation:read-card 720ms ease-in-out alternate 2; }
+@keyframes read-card { to { top:99%; } }
+.scan-options { display:flex; gap:8px; }
+.scan-options button { border:1px solid #b5cbc6; border-radius:10px; }
+.scan-options [aria-pressed=true] { background:#d5f6e9; border-color:#10584f; }
+.scan-body label { display:block; text-align:left; font-size:12px; font-weight:600; margin-top:6px; }
+.scan-body input { width:100%; display:block; font-size:16px; padding:7px 10px; color:#142f35; background:white; border:1px solid #aac6c0; border-radius:8px; font-weight:400; }
+.scan-entry { text-align:left; background:#e4efeb; border-radius:14px; margin-top:10px; padding:14px 14px 0; overflow-wrap:anywhere; }
+.scan-entry strong { font-size:18px; }
+.scan-entry button { color:#88363a; text-align:left; font-size:13px; }
+@media(max-width:800px) { #ocr .case-photo img { object-position:75% center; } }

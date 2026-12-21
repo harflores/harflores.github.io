@@ -26,3 +26,66 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   @apply bg-indigo-700;
 }
+
+.container { max-width: 1200px; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; }
+h2,h3,h4 { letter-spacing: -.035em; }
+.intro, .people {
+  background: radial-gradient(ellipse at 83% 44%, #144a49, transparent 48%), #08151c;
+  color: #f6fbff;
+  padding: 5rem 0;
+}
+.intro { padding-top: 10rem; }
+.intro h1 {
+  font-size: clamp(2rem, 4.65vw, 3.65rem);
+  font-weight: 750;
+  letter-spacing: -.062em;
+  line-height: 1.08;
+  margin: 1.5rem 0;
+  text-wrap: balance;
+}
+.intro span:not(.ml-auto), .intro small, .people small { color: #77f6d1; }
+.intro small, .people small { font: 600 .78rem/1.6 monospace; letter-spacing: .08em; text-transform: uppercase; }
+.primary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .8rem;
+  background: #77f6d1;
+  color: #072d2c;
+  padding: .88rem 1.2rem;
+  border-radius: .65rem;
+  font-weight: 650;
+  transition: transform .25s, background .25s;
+}
+.primary:hover { transform: translateY(-3px); background: #a0ffe4; }
+.order {
+  background: #10262f;
+  border: 1px solid #346060;
+  border-radius: 1.5rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  box-shadow: 0 24px 65px #030e1666;
+}
+.ticket { background: #f4fafa; color: #193139; padding: 1rem; border-radius: .8rem; font-size: .92rem; }
+.ticket b { color: #096450; display: inline-block; }
+.wire { height: 28px; width: 3px; margin: auto; background: linear-gradient(#255359 40%, #7effd6, #255359 70%); background-size: 100% 200%; animation: transfer 2s linear infinite; }
+@keyframes transfer { to { background-position: 0 -200%; } }
+.people button { border-radius: 2rem; border: 1px solid #648382; padding: .7rem 1rem; font-size: .9rem; }
+.people button[aria-pressed=true] { background: #77f6d1; color: #08222a; }
+article { transition: transform .25s, box-shadow .25s; }
+article:hover { transform: translateY(-3px); box-shadow: 0 12px 24px #14333d15; }
+@keyframes enter { from { opacity: 0; transform: translateY(12px); } }
+.intro h1,.order,.ticket b,.people [aria-live] p { animation: enter .48s ease-out; }
+@supports (animation-timeline: view()) {
+  article, #experience .space-y-12 > div { animation: enter linear both; animation-timeline: view(); animation-range: entry 0% entry 28%; }
+}
+@media (max-width: 640px) {
+  .intro { padding: 8rem 0 3rem; }
+  .people { padding: 3rem 0; }
+  .intro h1 { font-size: 8.7vw; }
+  #contact a { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,50 @@
+html:has(.ps-demo[open]) { overflow:hidden; }
+.ps-demo {
+  width:min(770px,94vw); max-height:92dvh; margin:auto; padding:0; border:none;
+  background:#f6f4ef; color:#172e32; border-radius:22px; font-size:14px;
+  box-shadow:0 25px 90px #0008; overscroll-behavior:contain;
+}
+.ps-demo::backdrop { background:#04161dd9; backdrop-filter:blur(10px); }
+.ps-demo[open],.ps-content form,.ps-receipt { animation:enter .28s ease-out; }
+.ps-banner {
+  background:linear-gradient(90deg,#082329fa,#08232945),url('../assets/projects/pallet-store.jpg') center / cover;
+  color:white; padding:24px 60px 24px 5%;
+}
+.ps-banner button { position:absolute; top:14px; right:14px; background:#10232cda; padding:10px; border-radius:50%; }
+.ps-banner small { letter-spacing:.16em; color:#ffe2ac; font-weight:bold; }
+.ps-banner h2 { font-size:clamp(23px,4vw,34px); font-weight:750; line-height:1.2; }
+.ps-content { padding:24px 5%; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.ps-filters,.ps-bottom>div { display:flex; align-items:center; gap:8px; }
+.ps-demo button { min-height:44px; font-weight:600; }
+.ps-filters button { flex:auto; font-size:13px; border-radius:10px; }
+.ps-filters [aria-pressed=true] { background:#17373c; color:white; }
+.ps-models { display:grid; gap:6px; margin-top:10px; }
+.ps-models button { text-align:left; background:white; border:1px solid #dedbd3; padding:9px 12px; border-radius:9px; }
+.ps-models [aria-pressed=true] { background:#ffe7bf; border-color:#ad6710; box-shadow:inset 4px 0 #ad6710; }
+.ps-spec,.ps-receipt { background:white; padding:18px; border-radius:15px; }
+.ps-spec small { color:#526566; display:block; line-height:1.4; }
+.ps-demo h3 { font-size:20px; font-weight:750; margin:4px 0; }
+.ps-loads { display:flex; gap:8px; margin:16px 0; }
+.ps-loads div { flex:1; background:#edf4ef; border-radius:10px; padding:10px; font-size:12px; }
+.ps-loads b { display:block; font-size:17px; }
+.ps-spec small:last-child,.ps-receipt strong { margin-top:16px; display:block; }
+.ps-content label { display:block; margin:10px 0; font-weight:600; }
+.ps-content input[type=number],.ps-content select {
+  display:block; width:100%; font-size:16px; padding:10px; border-radius:9px; background:white; border:1px solid #9baba8; margin-top:6px;
+}
+.ps-content .ps-check { display:flex; align-items:center; gap:10px; min-height:44px; }
+.ps-check input { width:18px; height:18px; accent-color:#105849; }
+.ps-receipt { background:#dbf4e9; color:#094e42; }
+.ps-bottom { padding:0 5% 22px; display:flex; gap:12px; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+.ps-bottom a { text-decoration:underline; }
+.ps-bottom .primary { background:#153a3c; color:white; padding:12px 16px; }
+@media(max-width:660px) {
+  .ps-content { grid-template-columns:minmax(0,1fr); padding-block:14px; gap:12px; }
+  .ps-models { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .ps-models button { font-size:12px; padding:6px 8px; }
+  .ps-filters button { font-size:12px; }
+  .ps-spec { padding:12px; }
+  .ps-loads { margin:8px 0; }
+  .ps-bottom>div { width:100%; }
+  .ps-bottom .primary { flex:1; }
+}

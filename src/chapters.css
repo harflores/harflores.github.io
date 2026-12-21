@@ -1,0 +1,160 @@
+/* Each chapter has a readable, unpinned layout before motion is enabled. */
+main { background:#06151c; overflow:clip; }
+header::after {
+  content:""; position:absolute; bottom:0; left:0; width:100%; height:3px;
+  background:linear-gradient(90deg,#0c9487,#69f5ce); transform-origin:left; transform:scaleX(0);
+}
+main :is(#projects,#experience,#skills,#contact,.people) {
+  color:#f2fbff; background:#06151c; scroll-margin-top:68px;
+}
+main :is(#projects,#skills,#experience) :is(h2,h3,h4) { color:#f2fbff; }
+main #projects dt { color:#89f7d9; }
+main #projects article { scroll-margin-top:70px; }
+main :is(#projects,#skills,#experience) :is(p,dd) { color:#c6d6df; }
+main :is(#projects,#experience,#skills) :is(a,svg),.timeline p:first-of-type.text-indigo-600 { color:#7cf5d3; }
+.chapter-title small,.career-title small,#contact small,.frame-count {
+  font:600 13px/1.6 monospace; letter-spacing:.13em; color:#77f6d1; text-transform:uppercase;
+}
+main :is(#projects,#people,#experience,#skills,#contact) h2 {
+  font-size:clamp(38px,6.6vw,98px); line-height:1.02; font-weight:750;
+  margin:18px 0 26px; letter-spacing:-.058em; text-wrap:balance;
+}
+.chapter-title { text-align:center; margin:5svh auto 10svh; }
+.chapter-title p { max-width:590px; margin:auto; text-wrap:balance; }
+.showcase { margin-inline:calc(50% - 50vw); }
+.frame { position:relative; isolation:isolate; overflow:clip; }
+.frame-count { position:absolute; right:6%; top:7%; z-index:2; text-shadow:0 1px 8px #000; }
+main :is(#projects,#skills) article {
+  background:#0e252e; color:#effcff; border:1px solid #ffffff20; box-shadow:none;
+}
+main :is(#projects,#skills,#experience) :is(li.rounded-full,span.rounded-full) {
+  color:#b2fce7; background:#18403f; border:1px solid #85f9d91c;
+}
+main #projects .frame article {
+  display:grid; align-items:center; position:relative; min-height:88svh;
+  background:#06151c; border:0; border-radius:0; transform:none; animation:none;
+}
+.frame .case-photo { position:absolute; inset:0; height:auto; z-index:0; }
+.frame .case-photo::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(90deg,#041218fa 0%,#041218e8 29%,#04121830 85%),linear-gradient(0deg,#06151c,transparent 22% 78%,#06151c);
+}
+.frame article > div:last-child {
+  position:relative; width:min(54%,670px); padding:80px 24px 80px 0;
+  height:auto; margin-left:max(6vw,calc((100vw - 1160px)/2)); text-shadow:0 2px 12px #03141a;
+}
+.frame article h4 { font-size:clamp(38px,5vw,78px); line-height:1.04; letter-spacing:-.055em; text-wrap:balance; }
+.frame dl { font-size:clamp(16px,1.3vw,19px); max-width:51ch; }
+.frame dt { margin-bottom:3px; }
+.frame article .mt-auto { margin-top:0; }
+#projects summary { color:#8dfada; padding:18px 0; border-block:1px solid #ffffff24; }
+main #people { min-height:100svh; display:grid; align-items:center; }
+#people::before {
+  background-image:linear-gradient(0deg,#04151bf5,#04151b88 65%,#06151c),url('./assets/home/team.jpg');
+}
+#people .container > div:last-child {
+  padding:clamp(20px,3vw,45px); background:#081c24eb; border:1px solid #ffffff30;
+  border-radius:25px; align-self:center; min-height:325px;
+}
+#experience::before {
+  background:linear-gradient(90deg,#03141c91,#06151cf7 62%),linear-gradient(#06151c,transparent 25% 72%,#06151c),
+    url('./assets/home/industry.jpg') left center / cover;
+}
+#experience .container { display:grid; grid-template-columns:40% 1fr; gap:6%; }
+.career-title { align-self:start; padding:8vh 0; }
+main #experience h2 { font-size:clamp(35px,5.6vw,78px); }
+.timeline { position:relative; border-left:1px solid #77f6d144; }
+.timeline::before { content:""; position:absolute; inset:0 auto 0 -1px; width:2px; background:#77f6d1; transform-origin:top; }
+.timeline > div { padding:6vh 0 7vh 32px; }
+.timeline > div::before {
+  content:""; position:absolute; left:-6px; top:calc(6vh + 10px); width:11px; height:11px;
+  background:#79f5d4; border-radius:50%; box-shadow:0 0 20px #67ffcf;
+}
+.timeline > div > div { flex-direction:column; gap:14px; }
+.timeline > div > div > div { width:100%; }
+.timeline h3 { font-size:clamp(22px,2.2vw,34px); line-height:1.2; }
+main #skills { min-height:110svh; display:grid; align-items:center; }
+#skills::before {
+  background:linear-gradient(#06151c, #0414216e 40%, #041421b0 68%,#06151c),
+    url('./assets/home/chip.jpg') center / cover;
+}
+#skills .grid { perspective:1200px; }
+main #skills article { background:#081922ef; border-radius:20px; padding:28px; }
+main #skills article:hover { border-color:#73fad5; }
+main #contact { min-height:92svh; display:grid; align-items:center; text-align:center; }
+#contact::before {
+  background-image:linear-gradient(#06151c, #05172170 34%,#03141aea 94%),url('./assets/home/valley.jpg');
+}
+#contact .max-w-2xl { max-width:940px; }
+#contact p { max-width:520px; margin:0 auto 34px; font-size:18px; text-wrap:balance; }
+#contact .flex { justify-content:center; }
+#contact a { font-size:clamp(17px,2.4vw,30px); font-weight:600; }
+@media(max-width:800px) {
+  .frame article > div:last-child { width:100%; margin:0; padding:clamp(190px,35svh,370px) 24px 52px; }
+  .frame .case-photo { height:55%; }
+  .frame .case-photo::after { background:linear-gradient(#06151c,transparent 28%,#06151cec 72%,#06151c 94%); }
+  #experience .container { display:block; }
+  #people::before { background-image:linear-gradient(#06151c,#04151bc2 30%,#04151baa 70%,#06151c),url('./assets/home/team.jpg'); }
+  #experience::before { background-image:linear-gradient(#06151c, #03141cd9 14%,#06151c),url('./assets/home/industry.jpg'); }
+  #people .container { grid-template-columns:1fr; }
+  .timeline > div { padding-left:22px; }
+}
+
+@keyframes reading { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+@keyframes trace { from { transform:scaleY(0); } to { transform:scaleY(1); } }
+@keyframes lens-pull {
+  0% { scale:1.38; filter:saturate(.5); }
+  65% { scale:1; filter:saturate(1); }
+  100% { scale:1.13; }
+}
+@keyframes fly-in {
+  from { opacity:.12; translate:0 75px; scale:.88; }
+  to { opacity:1; translate:none; scale:1; }
+}
+@keyframes glide {
+  from { opacity:.2; translate:15% 3rem; rotate:3deg; }
+  to { opacity:1; translate:none; rotate:0deg; }
+}
+@keyframes unfold {
+  from { opacity:.18; transform:translate3d(0,85px,-160px) rotateX(32deg); }
+  to { opacity:1; transform:none; }
+}
+@keyframes iris {
+  from { clip-path:inset(12% 13% round 50px); }
+  to { clip-path:inset(0 round 0); }
+}
+@supports (animation-timeline:view()) {
+  @media (prefers-reduced-motion:no-preference) {
+    header::after { animation:reading linear both; animation-timeline:scroll(root); }
+    .sequence { view-timeline:--case block; }
+    .frame .case-photo img {
+      animation:lens-pull linear both; animation-timeline:--case;
+    }
+    .frame article > div:last-child,.chapter-title,.people .container > div:first-child,#contact .container {
+      animation:fly-in linear both; animation-timeline:view(); animation-range:entry 0% entry 72%;
+    }
+    .people .container > div:last-child,.timeline > div {
+      animation:glide linear both; animation-timeline:view(); animation-range:entry 0% entry 75%;
+    }
+    .timeline::before {
+      animation:trace linear both; animation-timeline:view(); animation-range:cover 15% cover 85%;
+    }
+    main #skills article {
+      animation:unfold linear backwards; animation-timeline:view(); animation-range:entry 0% entry 80%;
+    }
+    main #skills article:nth-child(even) { animation-range:entry 10% entry 100%; }
+    #people::before,#skills::before,#contact::before {
+      animation:lens-pull linear both; animation-timeline:view();
+    }
+    #contact { animation:iris linear both; animation-timeline:view(); animation-range:entry 0% entry 78%; }
+  }
+  @media (prefers-reduced-motion:no-preference) and (min-width:801px) and (min-height:690px) {
+    .sequence { min-height:137svh; }
+    .frame { position:sticky; top:68px; }
+    main #projects .frame article { min-height:calc(100svh - 68px); }
+    .frame article > div:last-child {
+      animation-timeline:--case; animation-range:cover 12% cover 43%;
+    }
+    .career-title { position:sticky; top:24svh; }
+  }
+}
